@@ -1,0 +1,50 @@
+units("mm")
+
+def post(r, h, pts) = cyl(r, h, segs=64, at=pts)
+
+_screw = [(6, 6, 21.9), (114, 6, 21.9), (6, 99, 21.9), (114, 99, 21.9)]
+_screw_bore = [(6, 6, 20.5), (114, 6, 20.5), (6, 99, 20.5), (114, 99, 20.5)]
+_lid_screw = [(6, 6, 43), (114, 6, 43), (6, 99, 43), (114, 99, 43)]
+_disp_boss = [(11, 11.5, 16.4), (57, 11.5, 16.4), (11, 93.5, 16.4), (57, 93.5, 16.4)]
+_disp_bore = [(11, 11.5, 15), (57, 11.5, 15), (11, 93.5, 15), (57, 93.5, 15)]
+_esp_boss = [(14, 43, 7.9), (58, 43, 7.9), (14, 62, 7.9), (58, 62, 7.9)]
+_esp_bore = [(14, 43, 6.5), (58, 43, 6.5), (14, 62, 6.5), (58, 62, 6.5)]
+_sensor_post = [(68, 46, 9.95), (100, 46, 9.95), (68, 59, 9.95), (100, 59, 9.95)]
+_sensor_bore = [(68, 46, 9.95), (100, 46, 9.95), (68, 59, 9.95), (100, 59, 9.95)]
+_sensor_mount = [(68, 46, 18), (100, 46, 18), (68, 59, 18), (100, 59, 18)]
+
+base = box(120, 105, 41, at=(60, 52.5, 20.5))
+  | shell(3, open_top=true)
+  | add(post(4, 38.2, _screw))
+  | add(post(3.5, 27.2, _disp_boss))
+  | add(post(3, 10.2, _esp_boss))
+  | add(post(3, 14.1, _sensor_post))
+  | add(box(45, 2, 22.2, at=(87.5, 41.5, 13.9)))
+  | add(box(45, 2, 22.2, at=(87.5, 63.5, 13.9)))
+  | add(box(2, 20, 24.2, at=(110.5, 52.5, 14.9)))
+  | add(box(2, 20, 22.2, at=(63, 52.5, 13.9)))
+  | cut(post(1.6, 43, _screw_bore))
+  | cut(post(1.3, 32, _disp_bore))
+  | cut(post(1.3, 15, _esp_bore))
+  | cut(post(1.3, 16, _sensor_bore))
+  | cut(box(8, 12, 6, at=(120, 52.5, 11)))
+  | mat("PLA_charcoal", color=(0.16, 0.18, 0.22), roughness=0.55)
+
+lid = box(120, 105, 4, at=(60, 52.5, 43))
+  | cut(box(40, 66, 8, at=(34, 52.5, 43)))
+  | cut(box(22, 22, 8, at=(88, 52.5, 43)))
+  | cut(post(1.7, 8, _lid_screw))
+  | mat("PLA_slate", color=(0.24, 0.28, 0.34), roughness=0.55)
+
+display_ref = box(50, 86, 10, at=(34, 52.5, 35))
+  | mat("TFT_module_red", color=(0.72, 0.12, 0.11), roughness=0.45)
+
+sensor_ref = box(45, 20, 23, at=(86.5, 52.5, 28.5))
+  | cut(post(1.4, 4, _sensor_mount))
+  | mat("R307_sensor", color=(0.08, 0.09, 0.11), roughness=0.35)
+
+sensor_window_ref = box(22, 16, 0.6, at=(88, 52.5, 40.3))
+  | mat("R307_window", color=(0.35, 0.75, 0.9), roughness=0.2)
+
+esp32_ref = box(51.4, 25.4, 13, at=(36, 52.5, 19.5))
+  | mat("ESP32_devkit", color=(0.06, 0.35, 0.38), roughness=0.5)
